@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Cursive';
+  src: url('/Cursive.otf');
+}
+
+@font-face {
+  font-family: 'Zighead';
+  src: url('/Zighead.otf');
+}
+
+@font-face {
+  font-family: 'Italic';
+  src: url('/Italic.ttf');
+}
+
+@font-face {
+  font-family: 'Akatsuki';
+  src: url('/Akatsuki.ttf');
+}
+/* Akatsuki Design - Color System */
+@layer base {
+  :root {
+    /* Dark Theme - Black with Grey & Neon Cyan */
+    --color-soft: 0 0% 95%;
+    --color-accent: 180 100% 50%;
+    --color-deep: 0 0% 12%;
+    --color-dark: 0 0% 4%;
+    
+    /* Neon Color */
+    --neon: 180 100% 50%;
+    --neon-glow: 180 100% 60%;
+    
+    /* Semantic Tokens */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 90%;
+    
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 90%;
+    
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 90%;
+    
+    --primary: 180 100% 50%;
+    --primary-foreground: 0 0% 4%;
+    
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 90%;
+    
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    
+    --accent: 180 100% 50%;
+    --accent-foreground: 0 0% 4%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 180 100% 50%;
+    
+    --radius: 0.75rem;
+    
+    /* Gradients - Grey gradient for text */
+    --gradient-primary: linear-gradient(135deg, hsl(0 0% 100%), hsl(0 0% 50%));
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 4%) 0%, hsl(0 0% 8%) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+    --gradient-border: linear-gradient(90deg, hsl(180 100% 50%), hsl(180 100% 70%), hsl(180 100% 50%));
+    
+    /* Shadows - Neon glow */
+    --shadow-sm: 0 2px 8px -2px hsl(0 0% 0% / 0.5);
+    --shadow-md: 0 8px 24px -8px hsl(0 0% 0% / 0.6);
+    --shadow-lg: 0 16px 48px -12px hsl(0 0% 0% / 0.7);
+    --shadow-glow: 0 0 30px hsl(180 100% 50% / 0.5);
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 90%;
+    
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 90%;
+    
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 90%;
+    
+    --primary: 180 100% 50%;
+    --primary-foreground: 0 0% 4%;
+    
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 90%;
+    
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    
+    --accent: 180 100% 50%;
+    --accent-foreground: 0 0% 4%;
+    
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 180 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl;
+    background: var(--gradient-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--color-accent) / 0.2);
+  }
+  
+  /* Gradient Border Animation */
+  .gradient-border {
+    @apply relative overflow-hidden rounded-full;
+  }
+  
+  .gradient-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-full;
+    padding: 2px;
+    background: var(--gradient-border);
+    background-size: 200% 100%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: gradient-shift 3s linear infinite paused;
+  }
+  
+  .gradient-border:hover::before {
+    animation-play-state: running;
+  }
+  
+  /* Section wrapper */
+  .section-wrapper {
+    @apply relative px-4 py-20 md:px-8 lg:py-28;
+  }
+  
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Keyframes */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--color-accent) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(var(--color-accent) / 0.5);
+  }
+}
